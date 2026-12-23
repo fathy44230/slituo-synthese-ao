@@ -538,7 +538,7 @@
         <a href="#scoring">Scoring /100</a>
         <a href="#pieges">Pièges &amp; Contradictions</a>
         <a href="#architecture">Architecture</a>
-        <a href="#business-case">Business Case &amp; ROI</a>
+        <a href="#business-case">Rentabilité &amp; Budget</a>
       </nav>
     </div>
   </header>
@@ -568,17 +568,17 @@
                 <div class="score-den">/ 100</div>
               </div>
             </div>
-            <div class="verdict-pill">🟠 Go sous conditions</div>
+            <div class="verdict-pill">🟠 Oui, sous réserves</div>
             <div class="score-sub">
               Très bon dossier sur le fond métier, mais <strong>éliminatoire en l'état</strong>.<br />
-              4 verrous à lever avant le <strong>19/11/2026</strong>, sinon <strong>NO-GO</strong>.
+              4 verrous à lever avant le <strong>19/11/2026</strong>, sinon <strong>on n'y va pas</strong>.
             </div>
           </div>
 
           <div class="helene-lines">
             <div class="helene-line">
               <div class="helene-label">1 · Est-ce qu'on y va ?</div>
-              <strong>GO SOUS CONDITIONS (55/100).</strong> Sur le métier, c'est une belle affaire : 465 k€ HT, à 64 km, cœur de métier charpente lamellé-collé + tuiles plates en interne, Douglas à 48 km et notation favorable à <strong>60 % technique</strong> (RC). Mais <strong>ne pas lancer le chiffrage</strong> tant que les 4 verrous ci-dessous ne sont pas levés avant le 19 novembre (sinon abandon immédiat).
+              <strong>OUI, SOUS RÉSERVES (55/100).</strong> Sur le métier, c'est une belle affaire : 465 k€ HT, à 64 km, cœur de métier charpente lamellé-collé + tuiles plates en interne, Douglas à 48 km et notation favorable à <strong>60 % technique</strong> (RC). Mais <strong>ne pas lancer le chiffrage</strong> tant que les 4 verrous ci-dessous ne sont pas levés avant le 19 novembre (sinon abandon immédiat).
             </div>
             <div class="helene-line warn">
               <div class="helene-label">2 · À quelles conditions ?</div>
@@ -696,8 +696,8 @@
               <tr class="total-row">
                 <td>TOTAL PONDÉRÉ</td>
                 <td>55 / 100</td>
-                <td><span class="badge badge-amber">Go sous conditions</span></td>
-                <td colspan="2">Règle appliquée : score entre 50 et 74 + 4 verrous levables avant le 19/11/2026 (sinon bascule automatique en NO-GO).</td>
+                <td><span class="badge badge-amber">Oui, sous réserves</span></td>
+                <td colspan="2">Règle appliquée : score entre 50 et 74 + 4 verrous levables avant le 19/11/2026 (sinon bascule automatique en « On n'y va pas »).</td>
               </tr>
             </tbody>
           </table>
@@ -706,8 +706,8 @@
         <div class="rules-bar">
           <span><strong>Règles de décision :</strong></span>
           <span>🟢 <strong>GO</strong> : ≥ 75/100 et 0 bloqueur actif</span>
-          <span>🟠 <strong>GO SOUS CONDITIONS</strong> : 50–74/100 (ou ≥ 75 avec bloqueur levable)</span>
-          <span>🔴 <strong>NO-GO</strong> : &lt; 50/100 ou bloqueur non levable</span>
+          <span>🟠 <strong>OUI, SOUS RÉSERVES</strong> : 50–74/100 (ou ≥ 75 avec bloqueur levable)</span>
+          <span>🔴 <strong>ON N'Y VA PAS</strong> : &lt; 50/100 ou bloqueur non levable</span>
         </div>
       </div>
     </section>
@@ -889,15 +889,15 @@
 
           <div class="arch-node highlight">
             <div>
-              <div class="arch-tag">2 · Agent Make (3 passes)</div>
+              <div class="arch-tag">2 · Agent Make (2 passes + validation)</div>
               <div class="arch-title">Lecture, Confrontation &amp; Scoring</div>
-              <div class="arch-sub">Jamais un seul prompt monolithique sur 30+ pages : séparation extraction / audit / calcul.</div>
+              <div class="arch-sub">Jamais un seul prompt monolithique sur 30+ pages : séparation extraction / audit / validation.</div>
             </div>
             <ul class="arch-list">
               <li><strong>Extraction PDF</strong> avec balises <code>[PAGE X]</code></li>
               <li><strong>Pass 1 (Flash/Haiku) :</strong> cartographie AAPC, RC, CCAP, CCTP, DPGF, Planning</li>
-              <li><strong>Pass 2 (Sonnet/Pro) :</strong> confrontation croisée × JSON profil client (PEFC, BFR, bois, atelier)</li>
-              <li><strong>Pass 3 (Déterministe) :</strong> calcul /100, coupe-circuits, synthèse 3 lignes &amp; checklist</li>
+              <li><strong>Pass 2 (Sonnet/Pro) :</strong> confrontation croisée × profil client (PEFC, BFR, bois, atelier), score /100 &amp; synthèse 3 lignes</li>
+              <li><strong>Validation JSON :</strong> contrôle strict des champs avant écriture HubSpot &amp; envoi preuve Slituo</li>
             </ul>
           </div>
 
@@ -927,7 +927,7 @@
             <ul class="arch-list">
               <li><code>POST /api/v1/score</code> (Bearer)</li>
               <li>Email 3 lignes à Hélène &amp; Kévin</li>
-              <li>100 % des No-Go archivés</li>
+              <li>100 % des dossiers écartés archivés</li>
             </ul>
           </div>
         </div>
@@ -943,7 +943,7 @@
             <span class="pipe-step">6. Négociation / Audition</span>
             <span class="pipe-step won">7. Gagné (Chantier)</span>
             <span class="pipe-step lost">8. Perdu (motif)</span>
-            <span class="pipe-step lost">9. Écarté (No-Go tracé)</span>
+            <span class="pipe-step lost">9. Écarté (tracé)</span>
           </div>
         </div>
 
@@ -956,7 +956,7 @@
     <!-- 5. BUSINESS CASE -->
     <section id="business-case" class="section">
       <div class="eyebrow">Impact chiffré, plan tokens &amp; rentabilité</div>
-      <h2>Business Case — Payback &lt; 1 mois dès le premier marché gagné</h2>
+      <h2>Rentabilité — Amorti en moins d'un mois dès le premier marché gagné</h2>
       <p class="section-lead">
         Chiffrage complet selon le modèle Slituo (1 token = 30 min = 75 € HT, soit 150 € HT/h), avec estimation transparente du coût interne et des gains mesurables dans HubSpot.
       </p>
@@ -1093,11 +1093,11 @@
             </div>
             <p style="font-size:13.5px;margin-bottom:8px;">
               <strong>Scénario conservateur (temps pur, 0 marché en plus) :</strong><br />
-              6 875 €/an de temps Kévin + 4 000 €/an de faux-départs évités = <strong>10 875 €/an</strong> → <strong>Payback en ~5 mois</strong> (ROI Année 1 : +142 %).
+              6 875 €/an de temps Kévin + 4 000 €/an de faux-départs évités = <strong>10 875 €/an</strong> → <strong>Amorti en ~5 mois</strong> (ROI Année 1 : +142 %).
             </p>
             <p style="font-size:13.5px;">
               <strong>Scénario réaliste (+1 seul marché gagné/an à 400 k€ × 18 %) :</strong><br />
-              <strong>+72 000 € HT de marge brute</strong> → <strong>Payback &lt; 1 mois dès le 1er gain</strong> (ROI &gt; 16× la mise).
+              <strong>+72 000 € HT de marge brute</strong> → <strong>Amorti en moins d'1 mois dès le 1er gain</strong> (ROI &gt; 16× la mise).
             </p>
           </div>
         </div>

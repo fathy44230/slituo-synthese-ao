@@ -100,7 +100,7 @@
         "bodyType": "raw",
         "parseResponse": true,
         "contentType": "application/json",
-        "data": "{\"model\": \"claude-3-7-sonnet-latest\", \"max_tokens\": 4096, \"temperature\": 0, \"system\": \"Tu es un directeur d'études marchés publics charpente bois agissant pour Les Charpentiers du Dimanche (SAS, 24 salariés, 3,4 M€ CA, Saint-Aubin-des-Copeaux). PROFIL CLIENT : cœur métier charpente GL + tuiles plates en interne ; seuil min 150 k€ HT ; marge visée 18 % ; Douglas local OK, NE TRAVAILLE PAS le mélèze ; PEFC chaîne de contrôle en cours (audit fév. 2027, certificat mars 2027) ; sous-traitant GL Lamellés du Val d'Arnaise (90 km, certifié PEFC) ; 2 références GL >= 15 m < 5 ans ; atelier saturé jusqu'à fin mars 2027 (dispo avril) ; 1 seul dessinateur, 1 seul conducteur de travaux ; règle stricte Hélène : refus de préfinancer > 2 mois de fabrication ; aucun moyen de gardiennage interne. Réponds UNIQUEMENT en JSON valide sans balises markdown.\", \"messages\": [{\"role\": \"user\", \"content\": \"Confronte la cartographie du DCE au profil client et produis un JSON strict avec : reference_dce, pouvoir_adjudicateur, lot_vise, montant_estime_ht, distance_km, date_limite_remise (YYYY-MM-DD), date_limite_questions (YYYY-MM-DD), visite_obligatoire (boolean), dates_visite, tresorerie_prefinancement_mois (number), score (0-100 selon grille 25/20/15/15/15/10), verdict (GO | GO_SOUS_CONDITIONS | NO_GO), bloqueurs_count (int), synthese_helene (exactement 3 lignes : 1. Y va-t-on ? 2. Conditions ? 3. Ce qui peut coûter cher ?), contradictions_dce (texte sourcé pièce/article/page + règle de priorité), risques_financiers_juridiques (texte chiffré), checklist_pieces (liste complète anti-oubli avec formalisme), et criteria (tableau de 6 objets {name, score, max_score, status, comment}).\\n\\nCARTOGRAPHIE PASS 1 :\\n{{3.data.content[1].text}}\"}]}"
+        "data": "{\"model\": \"claude-3-7-sonnet-latest\", \"max_tokens\": 4096, \"temperature\": 0, \"system\": \"Tu es un directeur d'études marchés publics charpente bois agissant pour Les Charpentiers du Dimanche (SAS, 24 salariés, 3,4 M€ CA, Saint-Aubin-des-Copeaux). PROFIL CLIENT : cœur métier charpente GL + tuiles plates en interne ; seuil min 150 k€ HT ; marge visée 18 % ; Douglas local OK, NE TRAVAILLE PAS le mélèze ; PEFC chaîne de contrôle en cours (audit fév. 2027, certificat mars 2027) ; sous-traitant GL Lamellés du Val d'Arnaise (90 km, certifié PEFC) ; 2 références GL >= 15 m < 5 ans ; atelier saturé jusqu'à fin mars 2027 (dispo avril) ; 1 seul dessinateur, 1 seul conducteur de travaux ; règle stricte Hélène : refus de préfinancer > 2 mois de fabrication ; aucun moyen de gardiennage interne. Réponds UNIQUEMENT en JSON valide sans balises markdown.\", \"messages\": [{\"role\": \"user\", \"content\": \"Confronte la cartographie du DCE au profil client et produis un JSON strict avec : reference_dce, pouvoir_adjudicateur, lot_vise, montant_estime_ht, distance_km, date_limite_remise (YYYY-MM-DD), date_limite_questions (YYYY-MM-DD), visite_obligatoire (boolean), dates_visite, tresorerie_prefinancement_mois (number), score (0-100 selon grille 25/20/15/15/15/10), verdict (OUI | OUI_SOUS_RESERVES | NON), bloqueurs_count (int), synthese_helene (exactement 3 lignes : 1. Y va-t-on ? 2. Conditions ? 3. Ce qui peut coûter cher ?), contradictions_dce (texte sourcé pièce/article/page + règle de priorité), risques_financiers_juridiques (texte chiffré), checklist_pieces (liste complète anti-oubli avec formalisme), et criteria (tableau de 6 objets {name, score, max_score, status, comment}).\\n\\nCARTOGRAPHIE PASS 1 :\\n{{3.data.content[1].text}}\"}]}"
       },
       "metadata": {
         "designer": {
@@ -144,7 +144,7 @@
         "bodyType": "raw",
         "parseResponse": true,
         "contentType": "application/json",
-        "data": "{\"properties\": {\"dealstage\": \"6706376909\", \"amount\": \"{{5.montant_estime_ht}}\", \"ao_score\": \"{{5.score}}\", \"ao_verdict\": \"{{5.verdict}}\", \"ao_synthese_helene\": \"{{5.synthese_helene}}\", \"ao_bloqueurs_count\": \"{{5.bloqueurs_count}}\", \"ao_decision_helene\": \"En attente\", \"ao_reference_dce\": \"{{5.reference_dce}}\", \"ao_pouvoir_adjudicateur\": \"{{5.pouvoir_adjudicateur}}\", \"ao_lot_vise\": \"{{5.lot_vise}}\", \"ao_distance_km\": \"{{5.distance_km}}\", \"ao_date_limite_remise\": \"{{5.date_limite_remise}}\", \"ao_date_limite_questions\": \"{{5.date_limite_questions}}\", \"ao_visite_obligatoire\": \"{{5.visite_obligatoire}}\", \"ao_dates_visite\": \"{{5.dates_visite}}\", \"ao_contradictions_dce\": \"{{5.contradictions_dce}}\", \"ao_risques_financiers_juridiques\": \"{{5.risques_financiers_juridiques}}\", \"ao_tresorerie_prefinancement_mois\": \"{{5.tresorerie_prefinancement_mois}}\", \"ao_checklist_pieces\": \"{{5.checklist_pieces}}\", \"ao_pieces_completes\": \"false\", \"ao_lien_drive_dce\": \"{{1.driveLink}}\", \"ao_score_detail_json\": \"{{4.data.content[1].text}}\"}}"
+        "data": "{\"properties\": {\"dealstage\": \"6706376909\", \"amount\": \"{{5.montant_estime_ht}}\", \"ao_score\": \"{{5.score}}\", \"ao_verdict\": \"{{5.verdict}}\", \"ao_synthese_helene\": \"{{replace(replace(5.synthese_helene; \"\"\"\"; \"\\\"\"\"\"\"); newline; \"\\n\")}}\", \"ao_bloqueurs_count\": \"{{5.bloqueurs_count}}\", \"ao_decision_helene\": \"En attente\", \"ao_reference_dce\": \"{{5.reference_dce}}\", \"ao_pouvoir_adjudicateur\": \"{{5.pouvoir_adjudicateur}}\", \"ao_lot_vise\": \"{{5.lot_vise}}\", \"ao_distance_km\": \"{{5.distance_km}}\", \"ao_date_limite_remise\": \"{{5.date_limite_remise}}\", \"ao_date_limite_questions\": \"{{5.date_limite_questions}}\", \"ao_visite_obligatoire\": \"{{5.visite_obligatoire}}\", \"ao_dates_visite\": \"{{5.dates_visite}}\", \"ao_contradictions_dce\": \"{{replace(replace(5.contradictions_dce; \"\"\"\"; \"\\\"\"\"\"\"); newline; \"\\n\")}}\", \"ao_risques_financiers_juridiques\": \"{{replace(replace(5.risques_financiers_juridiques; \"\"\"\"; \"\\\"\"\"\"\"); newline; \"\\n\")}}\", \"ao_tresorerie_prefinancement_mois\": \"{{5.tresorerie_prefinancement_mois}}\", \"ao_checklist_pieces\": \"{{replace(replace(5.checklist_pieces; \"\"\"\"; \"\\\"\"\"\"\"); newline; \"\\n\")}}\", \"ao_pieces_completes\": \"false\", \"ao_lien_drive_dce\": \"{{1.driveLink}}\"}}"
       },
       "metadata": {
         "designer": {
@@ -184,22 +184,21 @@
     },
     {
       "id": 8,
-      "module": "google-email:ActionSendEmail",
-      "version": 2,
+      "module": "gateway:WebhookRespond",
+      "version": 1,
       "parameters": {},
       "mapper": {
-        "to": [
-          "helene@charpentiers-du-dimanche.fr",
-          "kevin@charpentiers-du-dimanche.fr"
-        ],
-        "subject": "[AO {{5.verdict}} · {{5.score}}/100] {{5.reference_dce}} — {{5.lot_vise}}",
-        "content": "<p><strong>Verdict IA :</strong> {{5.verdict}} — <strong>Score : {{5.score}} / 100</strong> ({{5.bloqueurs_count}} bloqueur(s) actif(s))</p><p><strong>Synthèse 3 lignes pour Hélène :</strong><br/>{{5.synthese_helene}}</p><p><strong>Dates clés :</strong> Visite obligatoire : {{5.dates_visite}} · Questions avant le {{5.date_limite_questions}} · Remise le {{5.date_limite_remise}}</p><p><a href=\"https://app-eu1.hubspot.com/contacts/150051525/record/0-3/{{1.dealId}}\">Ouvrir la Transaction dans HubSpot →</a></p>"
+        "status": "200",
+        "body": "{\"status\": \"ok\", \"dealId\": \"{{1.dealId}}\", \"score\": {{5.score}}, \"verdict\": \"{{5.verdict}}\", \"synthese_helene\": \"{{replace(replace(5.synthese_helene; \"\"\"\"; \"\\\"\"\"\"\"); newline; \"\\n\")}}\"}",
+        "headers": [
+          { "key": "Content-Type", "value": "application/json" }
+        ]
       },
       "metadata": {
         "designer": {
           "x": 2100,
           "y": 0,
-          "name": "8. Gmail · Brief 3 lignes à Hélène & Kévin"
+          "name": "8. Retour App HubSpot · Synthèse 3 lignes Hélène & Kévin"
         }
       }
     }
