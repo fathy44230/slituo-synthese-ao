@@ -207,7 +207,7 @@
           "kevin@charpentiers-du-dimanche.fr"
         ],
         "subject": "[AO {{5.verdict}} · {{5.score}}/100] {{5.reference_dce}} — {{5.lot_vise}}",
-        "content": "<p><strong>Verdict IA :</strong> {{5.verdict}} — <strong>Score : {{5.score}} / 100</strong> ({{5.bloqueurs_count}} bloqueur(s) actif(s))</p><p><strong>Synthèse 3 lignes pour Hélène :</strong><br/>{{5.synthese_helene}}</p><p><strong>Dates clés :</strong> Visite obligatoire : {{5.dates_visite}} · Questions avant le {{5.date_limite_questions}} · Remise le {{5.date_limite_remise}}</p><p><a href=\"https://app.hubspot.com/contacts/{{HUBSPOT_PORTAL_ID}}/record/0-3/{{1.dealId}}\">Ouvrir la Transaction dans HubSpot →</a></p>"
+        "content": "<p><strong>Verdict IA :</strong> {{5.verdict}} — <strong>Score : {{5.score}} / 100</strong> ({{5.bloqueurs_count}} bloqueur(s) actif(s))</p><p><strong>Synthèse 3 lignes pour Hélène :</strong><br/>{{5.synthese_helene}}</p><p><strong>Dates clés :</strong> Visite obligatoire : {{5.dates_visite}} · Questions avant le {{5.date_limite_questions}} · Remise le {{5.date_limite_remise}}</p><p><a href=\"https://app-eu1.hubspot.com/contacts/150051525/record/0-3/{{1.dealId}}\">Ouvrir la Transaction dans HubSpot →</a></p>"
       },
       "metadata": {
         "designer": {
