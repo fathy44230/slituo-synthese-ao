@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synthèse DCE n° 2026-HALLE-07 — Les Charpentiers du Dimanche · Slituo RevOps</title>
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --surface-muted: #F1EFE9;
+      --ink: #161A1D;
+      --ink-soft: #4B5563;
+      --ink-faint: #6B7280;
+      --border: #E5E2D9;
+      --timber: #7C4A21;
+      --timber-soft: #F7EFE7;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --amber-border: #F59E0B;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --red-border: #EF4444;
+      --green: #047857;
+      --green-bg: #D1FAE5;
+      --green-border: #10B981;
+      --blue: #1D4ED8;
+      --blue-bg: #DBEAFE;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(22, 26, 29, 0.05), 0 8px 24px rgba(22, 26, 29, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 245, 241, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--timber);
+      display: inline-block;
+    }
+    .brand span.muted { color: var(--ink-faint); font-weight: 500; }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--timber);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .section { margin-top: 44px; scroll-margin-top: 72px; }
+    .section-lead {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+      max-width: 780px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .card-tight { padding: 18px 20px; }
+
+    /* Hero Verdict */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .score-panel {
+      background: linear-gradient(160deg, #1A1F24 0%, #272E35 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .score-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: conic-gradient(#F59E0B 0% 55%, rgba(255,255,255,0.12) 55% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .score-ring-inner {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      background: #1D2329;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-num { font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+    .score-den { font-size: 13px; color: #9CA3AF; margin-top: 2px; font-weight: 600; }
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .score-sub {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #D1D5DB;
+      line-height: 1.4;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+    .meta-chip {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .meta-chip strong { color: var(--ink); }
+
+    .helene-lines {
+      display: grid;
+      gap: 12px;
+    }
+    .helene-line {
+      background: #FAF9F6;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--timber);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 14px;
+    }
+    .helene-line.warn { border-left-color: var(--amber-border); }
+    .helene-line.danger { border-left-color: var(--red-border); }
+    .helene-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+
+    /* Action Bar */
+    .verrous-strip {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .verrou-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .verrou-mini strong { display: block; font-size: 13px; margin-bottom: 3px; color: var(--ink); }
+    .verrou-mini span { color: var(--ink-soft); font-size: 12.5px; }
+
+    /* Badges & Status */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      background: #FAF9F6;
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.total-row td {
+      background: #FAF9F6;
+      font-weight: 800;
+      border-top: 2px solid var(--ink);
+    }
+
+    /* Progress bar */
+    .bar-track {
+      width: 110px;
+      height: 8px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .fill-green { background: var(--green-border); }
+    .fill-amber { background: var(--amber-border); }
+    .fill-red { background: var(--red-border); }
+
+    /* Rules legend */
+    .rules-bar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--ink-faint); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Risk cards grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .risk-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .risk-card.critical { border-left: 4px solid var(--red-border); }
+    .risk-card.amber { border-left: 4px solid var(--amber-border); }
+    .risk-ref {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      margin-bottom: 6px;
+    }
+    .risk-impact {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--surface-muted);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Architecture Diagram */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1fr 24px 1.45fr 24px 1.2fr 24px 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .arch-node {
+      background: #FAF9F6;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .arch-node.highlight {
+      background: #161A1D;
+      color: #FFFFFF;
+      border-color: #161A1D;
+    }
+    .arch-node.highlight .arch-sub { color: #D1D5DB; }
+    .arch-node.highlight .arch-tag { background: rgba(255,255,255,0.12); color: #FDE68A; }
+    .arch-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--timber-soft);
+      color: var(--timber);
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .arch-title { font-size: 14.5px; font-weight: 800; margin-bottom: 6px; }
+    .arch-sub { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+    .arch-list {
+      margin-top: 8px;
+      padding-left: 16px;
+      font-size: 12.5px;
+    }
+    .arch-list li { margin-bottom: 4px; }
+    .arch-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--timber);
+    }
+
+    /* Pipeline chips */
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .pipe-step {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pipe-step.won { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .pipe-step.lost { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+
+    /* KPI Stat cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-big { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 4px; color: var(--ink); }
+    .kpi-delta { font-size: 12.5px; font-weight: 700; color: var(--green); }
+    .kpi-note { font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
+
+    /* Callout */
+    .callout {
+      background: var(--timber-soft);
+      border: 1px solid #E5CEB8;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      margin-top: 16px;
+    }
+    .callout strong { color: var(--timber); }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .verrous-strip { grid-template-columns: repeat(2, 1fr); }
+      .arch-flow { grid-template-columns: 1fr; }
+      .arch-arrow { transform: rotate(90deg); height: 22px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .verrous-strip, .kpi-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .tabs { display: none; }
+      .tab-panel { display: block !important; margin-bottom: 24px; }
+      body { background: #FFFFFF; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Les Charpentiers du Dimanche</span>
+        <span class="muted">· Synthèse DCE n° 2026-HALLE-07</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#verdict">Verdict Hélène</a>
+        <a href="#scoring">Scoring /100</a>
+        <a href="#pieges">Pièges &amp; Contradictions</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#business-case">Business Case &amp; ROI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HERO VERDICT -->
+    <section id="verdict">
+      <div class="eyebrow">Artefact de synthèse · Consultant Ops / RevOps · Slituo</div>
+      <h1>Halle du Champ-de-Foire (Lot 2) — Verdict &amp; Plan d'action</h1>
+
+      <div class="meta-strip">
+        <div class="meta-chip"><strong>Client :</strong> Les Charpentiers du Dimanche (24 sal. · 3,4 M€ CA)</div>
+        <div class="meta-chip"><strong>Lot visé :</strong> Lot 2 Charpente bois, ossature &amp; couverture</div>
+        <div class="meta-chip"><strong>Estimé :</strong> 465 000 € HT (~13,7 % du CA)</div>
+        <div class="meta-chip"><strong>Distance :</strong> 64 km (Clochers-sur-Arnaise)</div>
+        <div class="meta-chip"><strong>Remise (RC) :</strong> 1er déc. 2026 à 12h00</div>
+        <div class="meta-chip"><strong>Questions écrites :</strong> avant le 19 nov. 2026</div>
+      </div>
+
+      <div class="card">
+        <div class="hero-grid">
+          <div class="score-panel">
+            <div class="score-ring">
+              <div class="score-ring-inner">
+                <div class="score-num">55</div>
+                <div class="score-den">/ 100</div>
+              </div>
+            </div>
+            <div class="verdict-pill">🟠 Go sous conditions</div>
+            <div class="score-sub">
+              Très bon dossier sur le fond métier, mais <strong>éliminatoire en l'état</strong>.<br />
+              4 verrous à lever avant le <strong>19/11/2026</strong>, sinon <strong>NO-GO</strong>.
+            </div>
+          </div>
+
+          <div class="helene-lines">
+            <div class="helene-line">
+              <div class="helene-label">1 · Est-ce qu'on y va ?</div>
+              <strong>GO SOUS CONDITIONS (55/100).</strong> Sur le métier, c'est une belle affaire : 465 k€ HT, à 64 km, cœur de métier charpente lamellé-collé + tuiles plates en interne, Douglas à 48 km et notation favorable à <strong>60 % technique</strong> (RC). Mais <strong>ne pas lancer le chiffrage</strong> tant que les 4 verrous ci-dessous ne sont pas levés avant le 19 novembre (sinon abandon immédiat).
+            </div>
+            <div class="helene-line warn">
+              <div class="helene-label">2 · À quelles conditions ?</div>
+              <strong>(1) PEFC :</strong> avancer votre audit chaîne de contrôle à nov./déc. 2026 pour avoir le certificat en janv. 2027 (exigé à la notification en fév. 2027, « en cours d'obtention » rejeté) ; <strong>(2) Visite obligatoire :</strong> s'inscrire sous 48 h pour le 3 ou 10 nov. à 9h30 ; <strong>(3) Questions écrites avant le 19/11 :</strong> rectifier la DPGF (Mélèze → Douglas), le délai CCAP (5 mois vs 30 sem.) et clarifier la garantie 15 ans ; <strong>(4) Trésorerie :</strong> activer le paiement direct du sous-traitant GL (CCAP art. 13).
+            </div>
+            <div class="helene-line danger">
+              <div class="helene-label">3 · Qu'est-ce qui peut coûter cher ?</div>
+              Le <strong>gardiennage tous lots</strong> à la charge et responsabilité du lot 2 (nuits + week-ends dès le lot 1 = <strong>60 à 100 k€ HT</strong> à sous-traiter), des <strong>pénalités non plafonnées de 2 325 € HT/j</strong> sur un délai CCAP de 5 mois, <strong>0 % d'avance + 0 € d'acompte atelier</strong> (~3,5 à 4 mois de préfinancement), une <strong>garantie de 15 ans</strong> incluant le comportement naturel du bois (quasi inassurable) et la <strong>retenue des subventions perdues</strong> (~490 k€) en cas de défaut bois local.
+            </div>
+          </div>
+        </div>
+
+        <div class="verrous-strip">
+          <div class="verrou-mini">
+            <strong>Verrou 1 · PEFC avant fév. 2027</strong>
+            <span>Audit prévu fév. / certif. mars = rejet automatique. Avancer l'audit ou grouper.</span>
+          </div>
+          <div class="verrou-mini">
+            <strong>Verrou 2 · Visite 3 ou 10 nov.</strong>
+            <span>Obligatoire (RC 5.3). Inscription 48 h avant. Plans &amp; géotech remis sur place.</span>
+          </div>
+          <div class="verrou-mini">
+            <strong>Verrou 3 · Questions avant 19/11</strong>
+            <span>DPGF Mélèze→Douglas, CCAP 5 mois→30 sem., garantie 15 ans, date remise.</span>
+          </div>
+          <div class="verrou-mini">
+            <strong>Verrou 4 · Cash ≤ 2 mois</strong>
+            <span>Paiement direct <em>Lamellés du Val d'Arnaise</em> (CCAP 13) + négo acompte.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SCORING TABLE -->
+    <section id="scoring" class="section">
+      <div class="eyebrow">Grille de décision pondérée</div>
+      <h2>Scoring sur 100 points — calibré sur les règles d'Hélène</h2>
+      <p class="section-lead">
+        Six critères métier conçus pour écarter en 5 minutes les dossiers éliminatoires ou destructeurs de trésorerie, et concentrer les 2 à 3 jours-homme de chiffrage sur les affaires gagnables à 18 % de marge.
+      </p>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Critère &amp; poids</th>
+                <th style="width: 14%;">Note</th>
+                <th style="width: 13%;">Statut</th>
+                <th style="width: 22%;">Rôle business (profil client)</th>
+                <th style="width: 27%;">Constat sur DCE 2026-HALLE-07</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Éligibilité, certifications &amp; administratif</strong><br /><span style="color:var(--ink-faint);font-size:12px;">Poids : 25 pts · Coupe-circuit</span></td>
+                <td>
+                  <strong>13 / 25</strong>
+                  <div class="bar-track"><div class="bar-fill fill-amber" style="width:52%;"></div></div>
+                </td>
+                <td><span class="badge badge-red">Bloqueur</span></td>
+                <td>Évite de brûler 3 j/h sur un dossier éliminatoire (leçon 2025).</td>
+                <td>2 réf GL ≥ 15 m OK (+7/7), visite planifiable (+3/3), PSE/insertion OK (+2/2), garantie 15 ans (+1/5), <strong>PEFC fév. vs mars 2027 (0/8)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Adéquation métier, technique &amp; bois local</strong><br /><span style="color:var(--ink-faint);font-size:12px;">Poids : 20 pts</span></td>
+                <td>
+                  <strong>17 / 20</strong>
+                  <div class="bar-track"><div class="bar-fill fill-green" style="width:85%;"></div></div>
+                </td>
+                <td><span class="badge badge-amber">Sous réserve</span></td>
+                <td>Maximise la note technique (60 %) et sécurise la marge interne.</td>
+                <td>Charpente GL + tuiles plates interne (+8/8), site 64 km, Douglas 48 km, GL 90 km PEFC (+7/7), DPGF Mélèze + accès 14 m/ABF (+2/5).</td>
+              </tr>
+              <tr>
+                <td><strong>3. Intérêt économique &amp; chances de gain</strong><br /><span style="color:var(--ink-faint);font-size:12px;">Poids : 15 pts</span></td>
+                <td>
+                  <strong>13 / 15</strong>
+                  <div class="bar-track"><div class="bar-fill fill-green" style="width:87%;"></div></div>
+                </td>
+                <td><span class="badge badge-green">Favorable</span></td>
+                <td>Seuil 150 k€ HT, marge visée 18 %, priorité au technique.</td>
+                <td>465 k€ HT (&gt; 3× seuil, +7/7), RC 60 % technique / 40 % prix (+5/5), prix fermes 11 mois + prestations cachées (+1/3).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Capacité, planning &amp; charge atelier</strong><br /><span style="color:var(--ink-faint);font-size:12px;">Poids : 15 pts</span></td>
+                <td>
+                  <strong>9 / 15</strong>
+                  <div class="bar-track"><div class="bar-fill fill-amber" style="width:60%;"></div></div>
+                </td>
+                <td><span class="badge badge-amber">Alerte</span></td>
+                <td>Atelier plein jusqu'à fin mars 2027 ; 1 dessinateur, 1 conducteur.</td>
+                <td>Atelier dispo avril 2027 OK vs Pièce 5, mais CCAP 5 mois vs 30 sem. (+6/8) ; études en 3 sem. → BET externe + réunions jeudi dès lot 1 (+3/7).</td>
+              </tr>
+              <tr>
+                <td><strong>5. Trésorerie &amp; conditions financières</strong><br /><span style="color:var(--ink-faint);font-size:12px;">Poids : 15 pts</span></td>
+                <td>
+                  <strong>3 / 15</strong>
+                  <div class="bar-track"><div class="bar-fill fill-red" style="width:20%;"></div></div>
+                </td>
+                <td><span class="badge badge-red">Bloqueur</span></td>
+                <td>Règle ferme d'Hélène : jamais plus de 2 mois de préfinancement.</td>
+                <td>0 % avance + 0 € acompte atelier + 30 j + RG 5 % = <strong>3,5 à 4 mois de BFR</strong> (+2/10, paiement direct GL requis), réception unique tous lots (+1/5).</td>
+              </tr>
+              <tr>
+                <td><strong>6. Exposition juridique, pénalités &amp; risques</strong><br /><span style="color:var(--ink-faint);font-size:12px;">Poids : 10 pts</span></td>
+                <td>
+                  <strong>0 / 10</strong>
+                  <div class="bar-track"><div class="bar-fill fill-red" style="width:0%;"></div></div>
+                </td>
+                <td><span class="badge badge-red">Critique</span></td>
+                <td>Protège la marge de 18 % contre les clauses léonines.</td>
+                <td>Gardiennage tous lots 60–100 k€ + resp. vols (0/4), pénalités 1/200e/j non plafonnées (0/3), garantie 15 ans + retenue subventions (0/3).</td>
+              </tr>
+              <tr class="total-row">
+                <td>TOTAL PONDÉRÉ</td>
+                <td>55 / 100</td>
+                <td><span class="badge badge-amber">Go sous conditions</span></td>
+                <td colspan="2">Règle appliquée : score entre 50 et 74 + 4 verrous levables avant le 19/11/2026 (sinon bascule automatique en NO-GO).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rules-bar">
+          <span><strong>Règles de décision :</strong></span>
+          <span>🟢 <strong>GO</strong> : ≥ 75/100 et 0 bloqueur actif</span>
+          <span>🟠 <strong>GO SOUS CONDITIONS</strong> : 50–74/100 (ou ≥ 75 avec bloqueur levable)</span>
+          <span>🔴 <strong>NO-GO</strong> : &lt; 50/100 ou bloqueur non levable</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PIEGES & CONTRADICTIONS -->
+    <section id="pieges" class="section">
+      <div class="eyebrow">Audit complet des 30 pages du DCE</div>
+      <h2>4 bloqueurs, 6 contradictions inter-pièces &amp; 5 bombes financières</h2>
+      <p class="section-lead">
+        Chaque alerte est sourcée à la pièce, l'article et la page exacts pour permettre à Kévin d'envoyer ses questions écrites sur la plateforme acheteur sans relire 30 pages.
+      </p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-blockers" role="tab">4 Bloqueurs éliminatoires</button>
+        <button class="tab-btn" data-tab="tab-contradictions" role="tab">6 Contradictions inter-pièces</button>
+        <button class="tab-btn" data-tab="tab-bombs" role="tab">5 Bombes financières &amp; coûts cachés</button>
+      </div>
+
+      <!-- TAB 1: BLOCKERS -->
+      <div id="tab-blockers" class="tab-panel active">
+        <div class="grid-2">
+          <div class="risk-card critical">
+            <div class="risk-ref">BLOQUEUR 1 · RC art. 9 (p. 11) &amp; CCTP art. 2.3 (p. 17)</div>
+            <h3>Certification PEFC/FSC exigée dès la notification (fév. 2027)</h3>
+            <p>Exigée pour le titulaire du lot 2 <strong>et</strong> le sous-traitant GL, à produire sous 7 jours à l'attribution. Clause explicite : <em>« Une certification en cours d'obtention n'est pas recevable. À défaut, son offre est rejetée. »</em></p>
+            <div class="risk-impact">Écart client : audit prévu en février 2027, certificat en mars 2027 → rejet garanti. Action : avancer l'audit à nov./déc. 2026 ou monter un groupement.</div>
+          </div>
+
+          <div class="risk-card critical">
+            <div class="risk-ref">BLOQUEUR 2 · RC art. 5.3 (p. 9) &amp; art. 8.1 (p. 10)</div>
+            <h3>Visite de site obligatoire à dates fixes (3 ou 10 nov. 9h30)</h3>
+            <p>Inscription 48 h avant auprès de Mme Odile Chevron ; aucune visite individuelle. Absence d'attestation (Annexe 7.1) = offre <strong>irrégulière non régularisable</strong>. Plans d'implantation et étude géotechnique remis uniquement sur place.</p>
+            <div class="risk-impact">Action immédiate : inscrire Kévin ou le conducteur de travaux sous 48 h.</div>
+          </div>
+
+          <div class="risk-card critical">
+            <div class="risk-ref">BLOQUEUR 3 · RC art. 3.5 (p. 8) · CCAP art. 5.3 à 5.5 (p. 13) · Planning (p. 23)</div>
+            <h3>Préfinancement de 3,5 à 4 mois (hors règle Hélène ≤ 2 mois)</h3>
+            <p><strong>0 % d'avance</strong> (renonciation expresse) + <strong>0 € d'acompte</strong> sur fabrication atelier non posée + retenue de garantie 5 % + paiement 30 j. Fabrication S5–S12, levage S13–S16, encaissement S20.</p>
+            <div class="risk-impact">Levier : activer le paiement direct du sous-traitant GL (CCAP art. 13, p. 15) pour sortir les 68 m³ de GL du BFR + négocier un acompte approvisionnement (RC art. 8.4).</div>
+          </div>
+
+          <div class="risk-card critical">
+            <div class="risk-ref">BLOQUEUR 4 · CCAP art. 8 (p. 14)</div>
+            <h3>Garantie contractuelle 15 ans sur le comportement naturel du bois</h3>
+            <p>Couvre <em>« les fentes, déformations et désordres d'assemblage, y compris lorsqu'ils résultent du comportement naturel du bois »</em>, avec justificatif d'assurance à la notification <strong>puis chaque année</strong>.</p>
+            <div class="risk-impact">Quasi inassurable en police décennale standard. Vérifier immédiatement avec l'assureur + poser une question écrite avant le 19/11.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CONTRADICTIONS -->
+      <div id="tab-contradictions" class="tab-panel">
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 17%;">Sujet</th>
+                  <th style="width: 26%;">Pièce A (texte exact)</th>
+                  <th style="width: 27%;">Pièce B (texte exact)</th>
+                  <th style="width: 30%;">Pièce qui prévaut &amp; impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>C1 · Date limite de remise</strong></td>
+                  <td><strong>AAPC (p. 3) :</strong> Vendredi 28 nov. 2026 à 17h00</td>
+                  <td><strong>RC (art. 7 p. 10 &amp; art. 11 p. 11) :</strong> Mardi 1er déc. 2026 à 12h00</td>
+                  <td><strong>RC prévaut</strong> (Note p. 2) → 1er déc. 12h00. Questions jusqu'au 19/11 (J-12). À confirmer par écrit.</td>
+                </tr>
+                <tr>
+                  <td><strong>C2 · Pondération Prix / Technique</strong></td>
+                  <td><strong>AAPC (p. 3) :</strong> Prix 60 % / Valeur technique 40 %</td>
+                  <td><strong>RC (art. 8.2 p. 10 &amp; Ann. 7.7 p. 28) :</strong> Technique 60 % / Prix 40 %</td>
+                  <td><strong>RC prévaut</strong> → très favorable au client (savoir-faire + filière locale). À sécuriser par écrit.</td>
+                </tr>
+                <tr>
+                  <td><strong>C3 · Visite de site</strong></td>
+                  <td><strong>AAPC (p. 3) :</strong> « proposée aux candidats qui le souhaitent » · Ann. 7.3 : « le cas échéant »</td>
+                  <td><strong>RC (art. 5.3 p. 9 &amp; 8.1 p. 10) :</strong> Visite <strong>OBLIGATOIRE</strong> lots 1 et 2 (3 ou 10 nov.)</td>
+                  <td><strong>RC prévaut</strong> → ÉLIMINATOIRE si manquée. Piège classique de lecture rapide de l'AAPC.</td>
+                </tr>
+                <tr>
+                  <td><strong>C4 · Durée d'exécution (triple écart)</strong></td>
+                  <td><strong>AAPC (p. 3) :</strong> 7 mois · <strong>Note (p. 7) :</strong> 8 mois · <strong>Planning (p. 23) :</strong> 30 sem. (~7 mois) + libération Saint-Fiacre fin août</td>
+                  <td><strong>CCAP (art. 4.1 p. 12) :</strong> <strong>5 mois</strong>, période de préparation de 4 sem. incluse</td>
+                  <td><strong>PIÈGE EXPLOSIF :</strong> le CCAP prévaut sur le Planning (CCAP art. 3). 10 sem. d'écart × 2 325 €/j = <strong>162 750 € HT</strong> de risque pénalités.</td>
+                </tr>
+                <tr>
+                  <td><strong>C5 · Essence des bois</strong></td>
+                  <td><strong>CCTP (art. 2.1 p. 16-17) :</strong> <strong>Douglas</strong> obligatoire (portiques GL24h, pannes, chevrons). « Aucune autre essence admise. »</td>
+                  <td><strong>DPGF (p. 21) :</strong> Postes 2.2.1 (68 m³), 2.3.1 (22 m³) et 2.3.2 (14 m³) en <strong>MÉLÈZE</strong></td>
+                  <td><strong>CCTP prévaut</strong> (CCAP art. 3), mais le client ne travaille pas le mélèze et le forfait engage → rectification DPGF indispensable avant le 19/11.</td>
+                </tr>
+                <tr>
+                  <td><strong>C6 · Démarrage préparation</strong></td>
+                  <td><strong>Note de présentation (p. 7) :</strong> Préparation en mars 2027, travaux avril-oct.</td>
+                  <td><strong>Planning (Pièce 5, p. 23) :</strong> OS début avril 2027, prép. S1–S4 (avril), fab. S5–S12</td>
+                  <td>Atelier client saturé jusqu'à fin mars 2027. Compatible avec la Pièce 5, tendu si préparation dès mars.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BOMBS & HIDDEN COSTS -->
+      <div id="tab-bombs" class="tab-panel">
+        <div class="grid-3">
+          <div class="risk-card critical">
+            <div class="risk-ref">BOMBE 1 · CCAP art. 7.2 (p. 14) · art. 17 (p. 15) · DPGF 2.1.3</div>
+            <h3>Gardiennage TOUS LOTS à charge du lot 2</h3>
+            <p>Nuits + week-ends <strong>dès le lot 1</strong> jusqu'à réception globale, avec <strong>responsabilité vols et dégradations tous lots</strong>.</p>
+            <div class="risk-impact">Coût sous-traitance estimé : 60 000 à 100 000 € HT (13 % à 21 % du lot → anéantit la marge de 18 % si oublié).</div>
+          </div>
+
+          <div class="risk-card critical">
+            <div class="risk-ref">BOMBE 2 · CCAP art. 6 (p. 13) &amp; art. 17 (p. 15)</div>
+            <h3>Pénalités 1/200e/j NON PLAFONNÉES</h3>
+            <p><strong>2 325 € HT/jour calendaire</strong> sans mise en demeure (15× le CCAG), cumulables : 1 000 € samedi matin, 500 € propreté, 300 € absence réunion, 150 €/j retard plans.</p>
+            <div class="risk-impact">36 jours de retard = 100 % de la marge évaporée. Retard lot 1 inopposable si non signalé sous 48 h.</div>
+          </div>
+
+          <div class="risk-card critical">
+            <div class="risk-ref">BOMBE 3 · Note (p. 6) · CCAP art. 10 &amp; 14 (p. 14-15)</div>
+            <h3>Retenue des subventions perdues</h3>
+            <p>~50 % du projet (~490 k€) financé par subventions bois local. Défaut de traçabilité = retenue directe sur le lot 2 + résiliation aux torts + surcoût nouveau marché.</p>
+            <div class="risk-impact">Exposition potentielle supérieure au montant total du lot 2.</div>
+          </div>
+
+          <div class="risk-card amber">
+            <div class="risk-ref">BOMBE 4 · CCAP art. 5.2 (p. 13) &amp; art. 17 (p. 15)</div>
+            <h3>Prix fermes non révisables sur 11 mois</h3>
+            <p>Dérogation au CCAG-Travaux : remise 1er déc. 2026, fin travaux oct. 2027. Zéro actualisation, zéro révision.</p>
+            <div class="risk-impact">Provisionner une marge de sécurité matières (bois, tuiles plates, zinc) dès le chiffrage.</div>
+          </div>
+
+          <div class="risk-card amber">
+            <div class="risk-ref">BOMBE 5 · CCAP art. 9 (p. 14)</div>
+            <h3>Réception unique tous lots (S30)</h3>
+            <p>Bloque le départ des garanties, la libération de la retenue de garantie (5 %) et la fin du gardiennage jusqu'à la fin des lots 1 et 3.</p>
+            <div class="risk-impact">Dépendance directe au retard éventuel des autres entreprises.</div>
+          </div>
+
+          <div class="risk-card amber">
+            <div class="risk-ref">COÛTS CACHÉS &amp; FORMALISME ANTI-OUBLI</div>
+            <h3>Prestations incluses &amp; pièges de dépôt</h3>
+            <p><strong>PSE n°1 obligatoire</strong> (auvent 4 m), variantes interdites, <strong>210 h d'insertion</strong>, mémoire <strong>15 pages max</strong>, note &lt; 2/5 bois = éliminatoire, accès ≤ 14 m (portiques en 2 morceaux), ABF (&lt; 15 m Maison du Bailli), 3 % tuiles réserve, ½ journée écoles, bilan carbone, notice 30 ans, <strong>DPGF signée/tamponnée chaque page</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ARCHITECTURE -->
+    <section id="architecture" class="section">
+      <div class="eyebrow">Architecture RevOps &amp; Agent IA</div>
+      <h2>Une interface simple devant, un agent multi-passes fiable derrière</h2>
+      <p class="section-lead">
+        Conçue pour l'écosystème existant du client (Google Workspace + HubSpot Starter + Make), zéro formation nécessaire pour Kévin et lecture en 20 secondes pour Hélène.
+      </p>
+
+      <div class="card">
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div>
+              <div class="arch-tag">1 · Entrée (0 friction)</div>
+              <div class="arch-title">Gmail · Drive · App HubSpot</div>
+              <div class="arch-sub">Kévin dépose le PDF du DCE dans la carte HubSpot (ou dans le dossier Drive dédié).</div>
+            </div>
+            <ul class="arch-list">
+              <li>Webhook Make immédiat</li>
+              <li>Création auto de la Transaction</li>
+              <li>Lien Drive conservé</li>
+            </ul>
+          </div>
+
+          <div class="arch-arrow">→</div>
+
+          <div class="arch-node highlight">
+            <div>
+              <div class="arch-tag">2 · Agent Make (3 passes)</div>
+              <div class="arch-title">Lecture, Confrontation &amp; Scoring</div>
+              <div class="arch-sub">Jamais un seul prompt monolithique sur 30+ pages : séparation extraction / audit / calcul.</div>
+            </div>
+            <ul class="arch-list">
+              <li><strong>Extraction PDF</strong> avec balises <code>[PAGE X]</code></li>
+              <li><strong>Pass 1 (Flash/Haiku) :</strong> cartographie AAPC, RC, CCAP, CCTP, DPGF, Planning</li>
+              <li><strong>Pass 2 (Sonnet/Pro) :</strong> confrontation croisée × JSON profil client (PEFC, BFR, bois, atelier)</li>
+              <li><strong>Pass 3 (Déterministe) :</strong> calcul /100, coupe-circuits, synthèse 3 lignes &amp; checklist</li>
+            </ul>
+          </div>
+
+          <div class="arch-arrow">→</div>
+
+          <div class="arch-node">
+            <div>
+              <div class="arch-tag">3 · CRM HubSpot</div>
+              <div class="arch-title">Transaction + Carte Visuelle</div>
+              <div class="arch-sub">20 propriétés métier structurées en 3 groupes (Hélène / Kévin / Anti-oubli).</div>
+            </div>
+            <ul class="arch-list">
+              <li>Pipeline 9 étapes « Marchés Publics »</li>
+              <li>Tâches auto (visite J-2, questions J-12)</li>
+              <li>Verrou <code>ao_pieces_completes</code> avant dépôt</li>
+            </ul>
+          </div>
+
+          <div class="arch-arrow">→</div>
+
+          <div class="arch-node">
+            <div>
+              <div class="arch-tag">4 · Preuve &amp; Action</div>
+              <div class="arch-title">API Slituo + Brief Hélène</div>
+              <div class="arch-sub">Traçabilité technique et décision rapide sans ouvrir le PDF.</div>
+            </div>
+            <ul class="arch-list">
+              <li><code>POST /api/v1/score</code> (Bearer)</li>
+              <li>Email 3 lignes à Hélène &amp; Kévin</li>
+              <li>100 % des No-Go archivés</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <h3>Pipeline HubSpot « Marchés Publics (AO) » — 9 étapes</h3>
+          <div class="pipeline">
+            <span class="pipe-step">1. Reçu · À analyser</span>
+            <span class="pipe-step">2. Analysé IA · Décision Hélène</span>
+            <span class="pipe-step">3. Conditions &amp; Visite en cours</span>
+            <span class="pipe-step">4. Chiffrage &amp; Mémoire</span>
+            <span class="pipe-step">5. Offre déposée 🔒</span>
+            <span class="pipe-step">6. Négociation / Audition</span>
+            <span class="pipe-step won">7. Gagné (Chantier)</span>
+            <span class="pipe-step lost">8. Perdu (motif)</span>
+            <span class="pipe-step lost">9. Écarté (No-Go tracé)</span>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Choix pragmatique de licence (honnêteté technique) :</strong> les <em>UI Extensions React</em> natives sur fiche Deal exigent HubSpot Enterprise (hors budget pour une PME sur Starter). Notre architecture utilise une <strong>CRM Card HubSpot classique</strong> (incluse sur Starter) couplée à une <strong>mini-webapp de dépôt PDF</strong> (Vercel/Cloudflare Pages, 0 €/mois) qui appelle le Webhook Make — même expérience 1 clic pour Kévin, zéro surcoût de licence.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BUSINESS CASE -->
+    <section id="business-case" class="section">
+      <div class="eyebrow">Impact chiffré, plan tokens &amp; rentabilité</div>
+      <h2>Business Case — Payback &lt; 1 mois dès le premier marché gagné</h2>
+      <p class="section-lead">
+        Chiffrage complet selon le modèle Slituo (1 token = 30 min = 75 € HT, soit 150 € HT/h), avec estimation transparente du coût interne et des gains mesurables dans HubSpot.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">AO lus &amp; qualifiés</div>
+          <div class="kpi-big">10 / 10</div>
+          <div class="kpi-delta">+400 % (vs 2/10 aujourd'hui)</div>
+          <div class="kpi-note">100 % triés sous 48 h. Fin de l'angle mort des dossiers jetés en fin de mois.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Temps lecture / AO</div>
+          <div class="kpi-big">45 min</div>
+          <div class="kpi-delta">-89 % (vs 7 h / dossier)</div>
+          <div class="kpi-note">6,5 h/mois libérées pour Kévin tout en traitant 5× plus de dossiers.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Offres écartées (oubli)</div>
+          <div class="kpi-big">0</div>
+          <div class="kpi-delta">-100 % (vs 1 en 2025)</div>
+          <div class="kpi-note">Checklist auto par DCE + verrou HubSpot avant passage en « Offre déposée ».</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Taux de réussite AO</div>
+          <div class="kpi-big">25 %</div>
+          <div class="kpi-delta">+7 pts (vs ~18 % actuel)</div>
+          <div class="kpi-note">Choisir les 2–3 meilleurs dossiers sur 10 → +1 à 1,5 marché gagné/an.</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Plan d'intervention -->
+        <div class="card">
+          <h3>Plan d'intervention Slituo (58 tokens · 4 350 € HT)</h3>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Étape</th>
+                  <th>Tokens</th>
+                  <th>Heures</th>
+                  <th>Sous-total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. Atelier cadrage, grille &amp; profil client</td>
+                  <td>4</td>
+                  <td>2 h</td>
+                  <td>300 €</td>
+                </tr>
+                <tr>
+                  <td>2. Config HubSpot (pipeline, 20 props, reprise 300 lignes Sheets)</td>
+                  <td>10</td>
+                  <td>5 h</td>
+                  <td>750 €</td>
+                </tr>
+                <tr>
+                  <td>3. Agent Make multi-passes (PDF, confrontation, scoring, API)</td>
+                  <td>16</td>
+                  <td>8 h</td>
+                  <td>1 200 €</td>
+                </tr>
+                <tr>
+                  <td>4. App custom HubSpot (CRM Card + dépôt PDF)</td>
+                  <td>12</td>
+                  <td>6 h</td>
+                  <td>900 €</td>
+                </tr>
+                <tr>
+                  <td>5. Recette &amp; calibration sur 5 AO réels</td>
+                  <td>8</td>
+                  <td>4 h</td>
+                  <td>600 €</td>
+                </tr>
+                <tr>
+                  <td>6. Formation Kévin &amp; Hélène + doc (guide + Loom)</td>
+                  <td>4</td>
+                  <td>2 h</td>
+                  <td>300 €</td>
+                </tr>
+                <tr>
+                  <td>7. Suivi post-lancement (2× points J+15 / J+30)</td>
+                  <td>4</td>
+                  <td>2 h</td>
+                  <td>300 €</td>
+                </tr>
+                <tr class="total-row">
+                  <td>TOTAL VENDU (~4,1 j/h)</td>
+                  <td>58</td>
+                  <td>29 h</td>
+                  <td>4 350 € HT</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Marge & Payback -->
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+          <div>
+            <h3>Marge Slituo &amp; Prix juste</h3>
+            <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:10px;">
+              Hypothèse coût complet consultant Ops France : 50 k€ brut × 1,45 charges + 12,5 k€ structure/outils = 85 k€/an ÷ 1 550 h productives ≈ <strong>55 € HT/h</strong> (27,50 € / token).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <tbody>
+                  <tr>
+                    <td>Temps réel estimé (29 h + 4 h prép/imprévus ~15 %)</td>
+                    <td style="text-align:right;"><strong>33 h (66 tokens)</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Coût réel Slituo (33 h × 55 €)</td>
+                    <td style="text-align:right;"><strong>1 815 € HT</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Marge brute projet (4 350 € − 1 815 €)</td>
+                    <td style="text-align:right;"><strong style="color:var(--green);">2 535 € HT (58,3 %)</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Coûts récurrents client (Make Core + API LLM)</td>
+                    <td style="text-align:right;"><strong>~150 € HT / an</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:16px;">
+            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--green);margin-bottom:6px;">
+              Rentabilité client (Coût Année 1 : 4 500 € HT)
+            </div>
+            <p style="font-size:13.5px;margin-bottom:8px;">
+              <strong>Scénario conservateur (temps pur, 0 marché en plus) :</strong><br />
+              6 875 €/an de temps Kévin + 4 000 €/an de faux-départs évités = <strong>10 875 €/an</strong> → <strong>Payback en ~5 mois</strong> (ROI Année 1 : +142 %).
+            </p>
+            <p style="font-size:13.5px;">
+              <strong>Scénario réaliste (+1 seul marché gagné/an à 400 k€ × 18 %) :</strong><br />
+              <strong>+72 000 € HT de marge brute</strong> → <strong>Payback &lt; 1 mois dès le 1er gain</strong> (ROI &gt; 16× la mise).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Fathi Sehla</strong> · Cas pratique Consultant Ops / RevOps · Slituo</div>
+      <div>DCE n° 2026-HALLE-07 · Communauté de communes du Pays des Trois Clochers · Lot 2</div>
+    </footer>
+
+  </main>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        var target = document.getElementById(btn.getAttribute('data-tab'));
+        if (target) target.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

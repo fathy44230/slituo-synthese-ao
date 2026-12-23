@@ -1,0 +1,240 @@
+{
+  "name": "Slituo · Les Charpentiers du Dimanche — Agent Scoring AO Multi-Passes",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": 0,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "1. Trigger · Dépôt PDF DCE (App HubSpot / Drive)"
+        },
+        "expect": [
+          { "name": "dealId", "type": "text", "label": "HubSpot Deal ID" },
+          { "name": "pdfUrl", "type": "url", "label": "URL du PDF DCE" },
+          { "name": "driveLink", "type": "url", "label": "Lien dossier Google Drive" },
+          { "name": "dceName", "type": "text", "label": "Nom du fichier DCE" }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.pdf.co/v1/pdf/convert/to/text",
+        "method": "post",
+        "headers": [
+          { "name": "x-api-key", "value": "{{PDFCO_API_KEY}}" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"url\": \"{{1.pdfUrl}}\", \"inline\": true, \"profiles\": \"{ 'IncludePageNumbers': true }\"}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "2. Extraction PDF avec marqueurs [PAGE X]"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "post",
+        "headers": [
+          { "name": "x-api-key", "value": "{{ANTHROPIC_API_KEY}}" },
+          { "name": "anthropic-version", "value": "2023-06-01" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"model\": \"claude-3-5-haiku-latest\", \"max_tokens\": 4096, \"temperature\": 0, \"system\": \"Tu es un assistant d'extraction de marchés publics BTP. Extrais fidèlement la structure du DCE en citant systématiquement la pièce, l'article et le numéro de page. Ne résume pas les chiffres ni les dates : recopie toutes les occurrences même si elles se contredisent.\", \"messages\": [{\"role\": \"user\", \"content\": \"Cartographie ce DCE en JSON structuré (aapc, rc, ccap, cctp, dpgf, planning, annexes) en relevant : dates limites, visites de site, pondérations, durées, essences de bois, certifications exigées, modalités de paiement/avance/acompte, pénalités, garanties, gardiennage, PSE/variantes et pièces obligatoires.\\n\\nTEXTE DU DCE :\\n{{2.data.body}}\"}]}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "3. Pass 1 (LLM Rapide) · Cartographie & Extraction DCE"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "post",
+        "headers": [
+          { "name": "x-api-key", "value": "{{ANTHROPIC_API_KEY}}" },
+          { "name": "anthropic-version", "value": "2023-06-01" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"model\": \"claude-3-7-sonnet-latest\", \"max_tokens\": 4096, \"temperature\": 0, \"system\": \"Tu es un directeur d'études marchés publics charpente bois agissant pour Les Charpentiers du Dimanche (SAS, 24 salariés, 3,4 M€ CA, Saint-Aubin-des-Copeaux). PROFIL CLIENT : cœur métier charpente GL + tuiles plates en interne ; seuil min 150 k€ HT ; marge visée 18 % ; Douglas local OK, NE TRAVAILLE PAS le mélèze ; PEFC chaîne de contrôle en cours (audit fév. 2027, certificat mars 2027) ; sous-traitant GL Lamellés du Val d'Arnaise (90 km, certifié PEFC) ; 2 références GL >= 15 m < 5 ans ; atelier saturé jusqu'à fin mars 2027 (dispo avril) ; 1 seul dessinateur, 1 seul conducteur de travaux ; règle stricte Hélène : refus de préfinancer > 2 mois de fabrication ; aucun moyen de gardiennage interne. Réponds UNIQUEMENT en JSON valide sans balises markdown.\", \"messages\": [{\"role\": \"user\", \"content\": \"Confronte la cartographie du DCE au profil client et produis un JSON strict avec : reference_dce, pouvoir_adjudicateur, lot_vise, montant_estime_ht, distance_km, date_limite_remise (YYYY-MM-DD), date_limite_questions (YYYY-MM-DD), visite_obligatoire (boolean), dates_visite, tresorerie_prefinancement_mois (number), score (0-100 selon grille 25/20/15/15/15/10), verdict (GO | GO_SOUS_CONDITIONS | NO_GO), bloqueurs_count (int), synthese_helene (exactement 3 lignes : 1. Y va-t-on ? 2. Conditions ? 3. Ce qui peut coûter cher ?), contradictions_dce (texte sourcé pièce/article/page + règle de priorité), risques_financiers_juridiques (texte chiffré), checklist_pieces (liste complète anti-oubli avec formalisme), et criteria (tableau de 6 objets {name, score, max_score, status, comment}).\\n\\nCARTOGRAPHIE PASS 1 :\\n{{3.data.content[1].text}}\"}]}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "4. Pass 2 (LLM Frontier) · Confrontation, Pièges & Scoring /100"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{4.data.content[1].text}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0,
+          "name": "5. Parse JSON · Validation structure scoring"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "hubspotcrm:updateRecord",
+      "version": 3,
+      "parameters": {
+        "objectType": "deals"
+      },
+      "mapper": {
+        "recordId": "{{1.dealId}}",
+        "properties": {
+          "dealstage": "analyse_ia_decision_helene",
+          "amount": "{{5.montant_estime_ht}}",
+          "ao_score": "{{5.score}}",
+          "ao_verdict": "{{5.verdict}}",
+          "ao_synthese_helene": "{{5.synthese_helene}}",
+          "ao_bloqueurs_count": "{{5.bloqueurs_count}}",
+          "ao_decision_helene": "En attente",
+          "ao_reference_dce": "{{5.reference_dce}}",
+          "ao_pouvoir_adjudicateur": "{{5.pouvoir_adjudicateur}}",
+          "ao_lot_vise": "{{5.lot_vise}}",
+          "ao_distance_km": "{{5.distance_km}}",
+          "ao_date_limite_remise": "{{5.date_limite_remise}}",
+          "ao_date_limite_questions": "{{5.date_limite_questions}}",
+          "ao_visite_obligatoire": "{{5.visite_obligatoire}}",
+          "ao_dates_visite": "{{5.dates_visite}}",
+          "ao_contradictions_dce": "{{5.contradictions_dce}}",
+          "ao_risques_financiers_juridiques": "{{5.risques_financiers_juridiques}}",
+          "ao_tresorerie_prefinancement_mois": "{{5.tresorerie_prefinancement_mois}}",
+          "ao_checklist_pieces": "{{5.checklist_pieces}}",
+          "ao_pieces_completes": false,
+          "ao_lien_drive_dce": "{{1.driveLink}}",
+          "ao_score_detail_json": "{{4.data.content[1].text}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0,
+          "name": "6. HubSpot · Mise à jour Transaction (20 propriétés métier)"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://challenge.slituo.com/api/v1/score",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer {{SLITUO_ACCESS_CODE}}" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"score\": {{5.score}}, \"verdict\": \"{{5.verdict}}\", \"criteria\": {{5.criteria}}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1800,
+          "y": 0,
+          "name": "7. API Slituo · Envoi preuve POST /api/v1/score"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "module": "google-email:ActionSendEmail",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "to": [
+          "helene@charpentiers-du-dimanche.fr",
+          "kevin@charpentiers-du-dimanche.fr"
+        ],
+        "subject": "[AO {{5.verdict}} · {{5.score}}/100] {{5.reference_dce}} — {{5.lot_vise}}",
+        "content": "<p><strong>Verdict IA :</strong> {{5.verdict}} — <strong>Score : {{5.score}} / 100</strong> ({{5.bloqueurs_count}} bloqueur(s) actif(s))</p><p><strong>Synthèse 3 lignes pour Hélène :</strong><br/>{{5.synthese_helene}}</p><p><strong>Dates clés :</strong> Visite obligatoire : {{5.dates_visite}} · Questions avant le {{5.date_limite_questions}} · Remise le {{5.date_limite_remise}}</p><p><a href=\"https://app.hubspot.com/contacts/{{HUBSPOT_PORTAL_ID}}/record/0-3/{{1.dealId}}\">Ouvrir la Transaction dans HubSpot →</a></p>"
+      },
+      "metadata": {
+        "designer": {
+          "x": 2100,
+          "y": 0,
+          "name": "8. Gmail · Brief 3 lignes à Hélène & Kévin"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu2.make.com"
+  }
+}
