@@ -128,37 +128,23 @@
     },
     {
       "id": 6,
-      "module": "hubspotcrm:updateRecord",
+      "module": "http:ActionSendData",
       "version": 3,
       "parameters": {
-        "objectType": "deals"
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
       },
       "mapper": {
-        "recordId": "{{1.dealId}}",
-        "properties": {
-          "dealstage": "analyse_ia_decision_helene",
-          "amount": "{{5.montant_estime_ht}}",
-          "ao_score": "{{5.score}}",
-          "ao_verdict": "{{5.verdict}}",
-          "ao_synthese_helene": "{{5.synthese_helene}}",
-          "ao_bloqueurs_count": "{{5.bloqueurs_count}}",
-          "ao_decision_helene": "En attente",
-          "ao_reference_dce": "{{5.reference_dce}}",
-          "ao_pouvoir_adjudicateur": "{{5.pouvoir_adjudicateur}}",
-          "ao_lot_vise": "{{5.lot_vise}}",
-          "ao_distance_km": "{{5.distance_km}}",
-          "ao_date_limite_remise": "{{5.date_limite_remise}}",
-          "ao_date_limite_questions": "{{5.date_limite_questions}}",
-          "ao_visite_obligatoire": "{{5.visite_obligatoire}}",
-          "ao_dates_visite": "{{5.dates_visite}}",
-          "ao_contradictions_dce": "{{5.contradictions_dce}}",
-          "ao_risques_financiers_juridiques": "{{5.risques_financiers_juridiques}}",
-          "ao_tresorerie_prefinancement_mois": "{{5.tresorerie_prefinancement_mois}}",
-          "ao_checklist_pieces": "{{5.checklist_pieces}}",
-          "ao_pieces_completes": false,
-          "ao_lien_drive_dce": "{{1.driveLink}}",
-          "ao_score_detail_json": "{{4.data.content[1].text}}"
-        }
+        "url": "https://api.hubapi.com/crm/v3/objects/deals/{{1.dealId}}",
+        "method": "patch",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer {{HUBSPOT_SERVICE_KEY}}" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"properties\": {\"dealstage\": \"6706376909\", \"amount\": \"{{5.montant_estime_ht}}\", \"ao_score\": \"{{5.score}}\", \"ao_verdict\": \"{{5.verdict}}\", \"ao_synthese_helene\": \"{{5.synthese_helene}}\", \"ao_bloqueurs_count\": \"{{5.bloqueurs_count}}\", \"ao_decision_helene\": \"En attente\", \"ao_reference_dce\": \"{{5.reference_dce}}\", \"ao_pouvoir_adjudicateur\": \"{{5.pouvoir_adjudicateur}}\", \"ao_lot_vise\": \"{{5.lot_vise}}\", \"ao_distance_km\": \"{{5.distance_km}}\", \"ao_date_limite_remise\": \"{{5.date_limite_remise}}\", \"ao_date_limite_questions\": \"{{5.date_limite_questions}}\", \"ao_visite_obligatoire\": \"{{5.visite_obligatoire}}\", \"ao_dates_visite\": \"{{5.dates_visite}}\", \"ao_contradictions_dce\": \"{{5.contradictions_dce}}\", \"ao_risques_financiers_juridiques\": \"{{5.risques_financiers_juridiques}}\", \"ao_tresorerie_prefinancement_mois\": \"{{5.tresorerie_prefinancement_mois}}\", \"ao_checklist_pieces\": \"{{5.checklist_pieces}}\", \"ao_pieces_completes\": \"false\", \"ao_lien_drive_dce\": \"{{1.driveLink}}\", \"ao_score_detail_json\": \"{{4.data.content[1].text}}\"}}"
       },
       "metadata": {
         "designer": {
